@@ -1,0 +1,38 @@
+version: '3.8'
+services:
+  namenode:
+    image: python:3.9-slim
+    container_name: namenode
+    volumes:
+      - .:/app
+      - dn1_data:/data/dn1
+      - dn2_data:/data/dn2
+      - dn3_data:/data/dn3
+    working_dir: /app
+    command: tail -f /dev/null
+
+  dn1:
+    image: python:3.9-slim
+    container_name: dn1
+    volumes:
+      - dn1_data:/data
+    command: tail -f /dev/null
+
+  dn2:
+    image: python:3.9-slim
+    container_name: dn2
+    volumes:
+      - dn2_data:/data
+    command: tail -f /dev/null
+
+  dn3:
+    image: python:3.9-slim
+    container_name: dn3
+    volumes:
+      - dn3_data:/data
+    command: tail -f /dev/null
+
+volumes:
+  dn1_data:
+  dn2_data:
+  dn3_data:
