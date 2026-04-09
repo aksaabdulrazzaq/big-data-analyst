@@ -18,6 +18,10 @@ def split_and_distribute(file_path, datanode_paths):
             target_node = datanode_paths[block_index % len(datanode_paths)]
             block_name = f"block_{block_index}.bin"
             
+            # Create path if not exists
+            if not os.path.exists(target_node):
+                os.makedirs(target_node)
+
             with open(os.path.join(target_node, block_name), 'wb') as block_file:
                 block_file.write(chunk)
             
@@ -25,12 +29,16 @@ def split_and_distribute(file_path, datanode_paths):
     print(f"Distributed {block_index} blocks from {file_path}")
 
 if __name__ == "__main__":
-    # Simulate 4 datasets for processing
-    datasets = ['data1.txt', 'data2.txt', 'data3.txt', 'data4.txt']
+    # Yahan check karein ke file ka naam bilkul sahi ho
+    datasets = ['StudentPerformanceFactors.csv'] 
     nodes = ['/data/dn1', '/data/dn2', '/data/dn3']
     
+    # Clean old data
+    for node in nodes:
+        if os.path.exists(node):
+            for f in os.listdir(node):
+                if f.startswith("block_"):
+                    os.remove(os.path.join(node, f))
+
     for ds in datasets:
-        # Create dummy data if not exists
-        if not os.path.exists(ds):
-            with open(ds, 'w') as f: f.write("Hadoop simulation logic " * 100)
         split_and_distribute(ds, nodes)
