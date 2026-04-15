@@ -3,6 +3,9 @@ services:
   namenode:
     image: python:3.9-slim
     container_name: namenode
+    networks:
+      hadoop_net:
+        ipv4_address: 172.20.0.2
     volumes:
       - .:/app
       - dn1_data:/data/dn1
@@ -14,6 +17,9 @@ services:
   dn1:
     image: python:3.9-slim
     container_name: dn1
+    networks:
+      hadoop_net:
+        ipv4_address: 172.20.0.3
     volumes:
       - dn1_data:/data
     command: tail -f /dev/null
@@ -21,6 +27,9 @@ services:
   dn2:
     image: python:3.9-slim
     container_name: dn2
+    networks:
+      hadoop_net:
+        ipv4_address: 172.20.0.4
     volumes:
       - dn2_data:/data
     command: tail -f /dev/null
@@ -28,9 +37,19 @@ services:
   dn3:
     image: python:3.9-slim
     container_name: dn3
+    networks:
+      hadoop_net:
+        ipv4_address: 172.20.0.5
     volumes:
       - dn3_data:/data
     command: tail -f /dev/null
+
+networks:
+  hadoop_net:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.20.0.0/16
 
 volumes:
   dn1_data:
